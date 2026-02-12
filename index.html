@@ -1,0 +1,597 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google</title>
+<!-- Google Fonts for a modern look -->
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;700&amp;display=swap" rel="stylesheet">
+<link id="favicon" rel="icon" href="https://www.google.com/favicon.ico">
+<style>
+/* Reset some default styles */
+/* Reset some default styles and set all text to black */
+body, select, button, h1, h2, h3, h4, h5, h6, p, div, span, a {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: #000; /* Set all text to black */
+  font-family: 'Comfortaa', sans-serif;
+}
+
+/* Body with dark background and subtle gradients for a modern feel */
+body {
+  background-color: #121212;
+  overflow: hidden;
+  font-family: 'Comfortaa', sans-serif;
+  position: relative;
+}
+
+/* Background Image with overlay for a subtle glass effect */
+#background-image {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  background: url('https://www.minecraft.net/content/dam/minecraftnet/archive/b1c06cfe1e13734b3da8912f424e75ac-mc112_header.png') center/cover no-repeat;
+  z-index: -1;
+}
+
+/* Intro overlay with dark background */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background: rgba(18, 18, 18, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 1s ease-in-out;
+  z-index: 9999;
+}
+
+#intro video {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* Skip button styling with glass effect */
+#skip-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  color: #000;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+#skip-button:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.05);
+}
+
+/* Toggle button with glass effect */
+#toggle-button {
+  outline: none;
+  position: fixed;
+  bottom: 70px;
+  left: 20px;
+  background: rgba(0, 200, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 20px;
+  border: none;
+  cursor: pointer;
+  z-index: 999;
+  transition: all 0.3s ease;
+}
+#toggle-button:hover {
+  background: rgba(0, 200, 255, 0.4);
+  transform: scale(1.05);
+}
+
+/* Container for iframe with glass panel style */
+.container {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  z-index: 1;
+}
+
+/* Main content iframe with glass effect */
+#game-iframe {
+  width: 100vw;
+  height: 100vh;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  backdrop-filter: blur(8px);
+  background: rgba(255,255,255,0.05);
+  transition: all 0.3s ease;
+  z-index: 0;
+  position: relative;
+}
+
+/* Bottom bar with glass effect and rounded corners */
+.bottom-bar {
+  background: linear-gradient(135deg, rgba(0,255,0,0.2), rgba(0,150,0,0.2)); 
+  padding: 15px 20px;
+  width: 100%;
+  position: fixed;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  border-radius: 12px 12px 0 0;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  z-index: 998;
+  transition: bottom 0.3s ease;
+}
+
+/* Buttons in bottom bar with glass style */
+.bottom-bar button {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  margin: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.bottom-bar button:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.05);
+}
+
+/* Responsive adjustments for smaller screens */
+@media(max-width: 600px){
+  #toggle-button {
+    font-size: 16px;
+    padding: 8px 16px;
+  }
+  .bottom-bar {
+    padding: 10px;
+  }
+  .bottom-bar button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}
+
+
+select {
+  appearance: none;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+   color: #fff; /* Set text to white for better readability */
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 10px 14px;
+  font-size: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 0 10px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+select:hover {
+  background-color: rgba(0, 0, 0, 0.6);
+  border-color: rgba(255,255,255,0.5);
+}
+
+select:focus {
+  box-shadow: 0 0 5px #00ffff;
+}
+</style></head>
+
+
+
+<body>
+
+<!-- Intro Video Overlay -->
+<div id="intro">
+  <video id="intro-video" autoplay="" muted="" playsinline="">
+    <source src="https://intro-306.pages.dev/intro.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <button id="skip-button" onclick="skipIntro()" style="display: block;">Skip</button>
+</div>
+
+<!-- Background Image -->
+<div id="background-image"></div>
+
+<!-- Main iframe container -->
+<div class="container" id="main-container">
+ <iframe id="game-iframe" src="" allowfullscreen="" allow="fullscreen; camera; microphone; keyboard" tabindex="0"></iframe>
+</div>
+
+<!-- Bottom Control Bar -->
+<div class="bottom-bar" id="bottom-bar" style="bottom: 0px;">
+  <div class="mask-container">
+    <select id="client-selector">
+      <option value="astra">Astra Client (WASM - 1.8)</option>
+      
+      <option value="Precision">Precision (JS - 1.5)</option>
+      <option value="Eaglercraft Client 1.8">Eaglercraft Client (WASM - 1.8.8)</option>
+      
+      <option value="Eaglercraft Client 1.5">Eaglercraft Client (WASM - 1.5.2)</option>
+      
+      
+      <option value="Pixel" selected="">Pixel Client (WASM - 1.12.2)</option>
+      
+      <option value="van112">Vanilla (WASM - 1.12.2)</option>
+      
+    </select>
+
+    <select id="mask-selector" onchange="updateMask()">
+      <option value="None">None</option>
+      <option value="Google">Google</option>
+      <option value="DeltaMath">DeltaMath</option>
+      <option value="Google Classroom">Google Classroom</option>
+      <option value="ABCya!">ABCya!</option>
+      <option value="IXL">IXL</option>
+      <option value="Ducksters">Ducksters</option>
+      <option value="Saavas Realize">Saavas Realize</option>
+      <option value="Kahoot">Kahoot!</option>
+      <option value="gdocs">Google Docs</option>
+    </select>
+  </div>
+  <button onclick="launchGame()">Play</button>
+  <button onclick="showHome()">Home</button>
+  <button onclick="loadServers()">Servers</button>
+  <button onclick="toggleFullscreen()">⛶</button>
+</div>
+
+<!-- Toggle Button for Bottom Bar -->
+<button id="toggle-button" onclick="toggleBottomBar()" tabindex="-1">￬</button>
+
+<script>
+function showModal(message) {
+  alert(message);
+}
+// Show/hide intro
+document.getElementById('intro-video').addEventListener('ended', skipIntro);
+document.getElementById('skip-button').style.display = 'block';
+
+function skipIntro() {
+  document.getElementById('intro').style.opacity = "0";
+  document.querySelector('.container').style.opacity = "1";
+  setTimeout(() => {
+    document.getElementById('intro').style.display = 'none';
+    document.getElementById('toggle-button').style.display = 'block';
+    document.getElementById('bottom-bar').style.display = 'flex';
+  }, 1000);
+}
+
+// Launch game based on selection
+function launchGame() {
+  const client = document.getElementById('client-selector').value;
+  const iframe = document.getElementById('game-iframe');
+  const background = document.getElementById('background-image');
+  
+  
+  
+
+  const clientURLs = {
+    "Pixel": "https://eaglercraft.ir/play/pc1.12.2",
+    
+    "astra": "https://www.astraclient.com/play/wasm/18/",
+   
+    "Precision": "https://happinessad.github.io/html/a3/",
+    "Eaglercraft Client 1.8": "https://eaglercraft.com/mc/1.8.8-wasm/",
+    
+    "Eaglercraft Client 1.5": "https://eaglercraft.com/mc/1.5.2/",
+   
+    
+    "van112": "https://eaglercraft.com/mc/1.12.2-wasm/",
+    
+  };
+
+  if (clientURLs[client]) {
+    iframe.src = clientURLs[client];
+    background.style.display = "none";
+  } else {
+    showModal(`${client} is coming soon!`);
+    
+  }
+  iframe.focus();
+  
+  
+  
+  
+}
+
+// Load servers page
+function loadServers() {
+  const iframe = document.getElementById('game-iframe');
+  iframe.src = "https://servers.eaglercraft.com/";
+  document.getElementById('background-image').style.display = 'none';
+}
+
+function toggleBottomBar() {
+  const bar = document.getElementById('bottom-bar');
+  const button = document.getElementById('toggle-button');
+  const iframe = document.getElementById('game-iframe');
+
+  if (bar.style.bottom === "0px" || bar.style.bottom === "") {
+    // Hide
+    bar.style.bottom = "-200px";
+    button.innerHTML = "￪";
+  } else {
+    // Show
+    bar.style.bottom = "0px";
+    button.innerHTML = "￬";
+
+    // Focus iframe after showing bottom bar
+    if (iframe) {
+      setTimeout(() => iframe.focus(), 50);
+    }
+  }
+}
+// Handle masking (favicon and title)
+function updateMask() {
+  const mask = document.getElementById('mask-selector').value;
+  const favicon = document.getElementById('favicon');
+
+  const maskData = {
+    "Google": { title: "Google", icon: "https://www.google.com/favicon.ico" },
+    "DeltaMath": { title: "DeltaMath", icon: "https://www.deltamath.com/favicon.ico" },
+    "Google Classroom": { title: "Google Classroom", icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStR3gp3oUAFMLiVjj7EnxHK5JBLgOjZqbJrw&s" },
+    "ABCya!": { title: "ABCya!", icon: "https://www.abcya.com/favicon.ico" },
+    "IXL": { title: "IXL", icon: "https://www.ixl.com/favicon.ico" },
+    "Ducksters": { title: "Ducksters", icon: "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.ducksters.com&client=VFE&size=64&type=FAVICON&fallback_opts=TYPE,SIZE,URL&nfrp=2" },
+    "Saavas Realize": { title: "Savvas Realize", icon: "https://www.savvasrealize.com/favicon.ico" },
+    "Kahoot": { title: "Kahoot!", icon: "https://kahoot.it/favicon.ico" },
+    "gdocs": { title: "Google Docs", icon: "https://upload.wikimedia.org/wikipedia/commons/e/ec/GDocs_Favicon_Recreation.png" }
+  };
+
+  if (maskData[mask]) {
+    document.title = maskData[mask].title;
+    favicon.href = maskData[mask].icon;
+  } else {
+    document.title = "Plasma Launcher Beta";
+    favicon.href = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjj5eoGGxzqPvEZDPVs53FTLRW_fF7gveOk_cufZUWB29x0G-0D7mwKmDHlmDxplYmcoFokFk4ABkjmLGV1yObTV2gPhROMVXkrUWhPRuXuL7e-EuSNoAbfW9z_PATGMMm23uQYvXYy6FZpn-aM0nicL5rrVJlsAR75q_bN0XrDqaFOxBlypedgD74oKOlF/s16000/Untitled%20drawing%20(9).png";
+  }
+}
+
+// Show home (clear iframe)
+function showHome() {
+  const iframe = document.getElementById('game-iframe');
+  iframe.src = ""; // Clear iframe to show background image
+  document.getElementById('background-image').style.display = 'block'; // Show background
+}
+
+// Initialize default mask and client on load
+window.onload = function() {
+  // your existing setup code...
+  document.getElementById('mask-selector').value = "Google";
+  updateMask();
+  document.getElementById('client-selector').value = "Pixel"; // default
+  document.getElementById('bottom-bar').style.bottom = "0px";
+  document.getElementById('toggle-button').innerHTML = "￬";
+
+  // Focus management:
+  setInterval(() => {
+    const bottomBar = document.getElementById('bottom-bar');
+    const iframe = document.getElementById('game-iframe');
+
+    // When bottom bar is hidden, keep forcing focus
+    if (iframe && bottomBar && bottomBar.style.bottom === "-80px") {
+      iframe.focus();
+    }
+    // When bottom bar is visible, do nothing (so user can interact)
+  }, 200);
+};
+
+document.addEventListener("DOMContentLoaded", function() {
+  // Set the default values
+  document.getElementById('mask-selector').value = "Google";
+  updateMask();
+
+  // Set default client to Pixel
+  const clientSelect = document.getElementById('client-selector');
+  clientSelect.value = "Pixel";
+
+  // Confirm the value
+  console.log("Default client:", clientSelect.value); // Should log "Pixel"
+
+  // Launch Pixel after a short delay to ensure everything is ready
+
+  // Show bottom bar
+  document.getElementById('bottom-bar').style.bottom = "0px";
+  document.getElementById('toggle-button').innerHTML = "￬";
+});
+
+// Function to focus the iframe
+function focusIframe() {
+  const iframe = document.getElementById('game-iframe');
+  if (iframe) {
+    iframe.focus();
+  }
+}
+
+// When launching the game, focus the iframe
+function nobodycaresaboutyou() {
+  const client = document.getElementById('client-selector').value;
+  const iframe = document.getElementById('game-iframe');
+  const background = document.getElementById('background-image');
+
+  const clientURLs = {
+    "Pixel": "https://pxl.shit.vc/launcher/wasm-1.12.2/",
+    "PixelJS": "https://pxl.shit.vc/launcher/js-1.12.2/",
+    // ... your URLs ...
+  };
+
+  if (clientURLs[client]) {
+    iframe.src = clientURLs[client];
+    background.style.display = "none";
+  } else {
+    showModal(`${client} is coming soon!`);
+  }
+
+  iframe.focus(); // Focus after loading
+}
+
+// When toggling fullscreen, refocus the iframe
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().then(() => {
+      // After entering fullscreen, refocus iframe
+      setTimeout(focusIframe, 100);
+    }).catch((err) => {
+      alert(`Error attempting to enable fullscreen mode: ${err.message}`);
+    });
+  } else {
+    document.exitFullscreen().then(() => {
+      // After exiting, refocus iframe
+      setTimeout(focusIframe, 100);
+    });
+  }
+}
+
+// When showing/hiding the bottom bar, refocus iframe
+function toggleBottomBar() {
+  const bar = document.getElementById('bottom-bar');
+  const button = document.getElementById('toggle-button');
+  const iframe = document.getElementById('game-iframe');
+
+  if (bar.style.bottom === "0px" || bar.style.bottom === "") {
+    // Hide
+    bar.style.bottom = "-200px";
+    button.innerHTML = "￪";
+  } else {
+    // Show
+    bar.style.bottom = "0px";
+    button.innerHTML = "￬";
+
+    // Refocus iframe after showing bottom bar
+    setTimeout(() => {
+      focusIframe();
+    }, 50);
+  }
+}
+
+// Also, add a periodic focus check to ensure iframe stays focused when needed
+setInterval(() => {
+  const iframe = document.getElementById('game-iframe');
+  const bottomBar = document.getElementById('bottom-bar');
+
+  // Keep focus on iframe if bottom bar is hidden
+  if (iframe && bottomBar && bottomBar.style.bottom === "-200px") {
+    iframe.focus();
+  }
+}, 200);
+
+
+
+
+// Call focus when the iframe loads new content
+iframe.onload = function() {
+  focusIframe();
+  
+};
+
+// Also, after launching
+setTimeout(focusIframe, 100);
+
+
+const iframe = document.getElementById('game-iframe');
+
+iframe.addEventListener('blur', () => {
+  // Re-focus after a tiny delay
+  setTimeout(() => {
+    iframe.focus();
+  }, 50);
+});
+
+
+
+
+// Function to toggle fullscreen
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch((err) => {
+      alert(`Error attempting to enable fullscreen mode: ${err.message}`);
+    });
+  } else {
+    document.exitFullscreen();
+  }
+}
+
+// Re-enter fullscreen if exited
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) {
+    // Optionally, add a delay before re-requesting
+    setTimeout(() => {
+      document.documentElement.requestFullscreen().catch((err) => {
+        console.error('Failed to re-enter fullscreen:', err);
+      });
+    }, 500); // Delay in ms
+  }
+});
+
+// Disable keyboard focus on all elements except iframe
+document.querySelectorAll('button, select, a, input, textarea, [tabindex]').forEach(el => {
+  if (el.tagName.toLowerCase() !== 'iframe') {
+    el.setAttribute('tabindex', '-1');
+  }
+});
+
+// Block all keyboard input except on iframe
+document.addEventListener('keydown', function(e) {
+  const activeElement = document.activeElement;
+  if (activeElement.tagName.toLowerCase() !== 'iframe') {
+    e.stopPropagation();
+    e.preventDefault();
+  }
+});
+
+// --- Make all elements except iframe unfocusable via tab ---
+document.addEventListener('DOMContentLoaded', () => {
+  // Select all focusable elements including the select, button, input, textarea, links, and any with tabindex
+  document.querySelectorAll('button, select, input, textarea, a, [tabindex]').forEach(el => {
+    if (el.tagName.toLowerCase() !== 'iframe') {
+      el.setAttribute('tabindex', '-1'); // Remove from tab order
+    }
+  });
+
+  // Ensure iframe can receive focus
+  const iframe = document.getElementById('game-iframe');
+  if (iframe) {
+    iframe.setAttribute('tabindex', '0');
+  }
+
+  // --- Block all keyboard events except when iframe is focused ---
+  document.addEventListener('keydown', (e) => {
+    if (document.activeElement.tagName.toLowerCase() !== 'iframe') {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    }
+  });
+});
+
+</script>
+
+</body></html>
